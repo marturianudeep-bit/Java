@@ -1,0 +1,37 @@
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] a = new int[n];
+
+        int even = 0, odd = 0;
+
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+
+            if (a[i] % 2 == 0)
+                even++;
+            else
+                odd++;
+        }
+
+        int evenPos = 0, oddPos = 0;
+        long evenSwaps = 0, oddSwaps = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (a[i] % 2 == 0) {
+                evenSwaps += Math.abs(i - evenPos);
+                evenPos++;
+            } else {
+                oddSwaps += Math.abs(i - oddPos);
+                oddPos++;
+            }
+        }
+
+        System.out.println(Math.min(evenSwaps, oddSwaps));
+    }
+}
