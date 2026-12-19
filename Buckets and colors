@@ -1,0 +1,46 @@
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int k = sc.nextInt();
+
+        double[] prob = new double[k];
+        double total = 0;
+
+        for (int i = 0; i < n; i++) {
+            int[] a = new int[k];
+            int sum = 0;
+
+            for (int j = 0; j < k; j++) {
+                a[j] = sc.nextInt();
+                sum += a[j];
+            }
+
+            if (i == 0) {
+                for (int j = 0; j < k; j++) {
+                    prob[j] = (double) a[j] / sum;
+                }
+            } else {
+                double[] next = new double[k];
+
+                for (int j = 0; j < k; j++) {
+                    next[j] = prob[j] + a[j];
+                }
+
+                total = sum + 1;
+
+                for (int j = 0; j < k; j++) {
+                    prob[j] = next[j] / total;
+                }
+            }
+        }
+
+        for (int j = 0; j < k; j++) {
+            System.out.printf("%.6f ", prob[j]);
+        }
+    }
+}
