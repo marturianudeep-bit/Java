@@ -1,0 +1,21 @@
+
+import java.util.*;
+
+class Main {
+    public static boolean canForm(String s, String t) {
+        char[] a = s.toCharArray();
+        char[] b = t.toCharArray();
+
+        Arrays.sort(a);
+        Arrays.sort(b);
+
+        return Arrays.equals(a, b);
+    }
+
+    public static void main(String[] args) {
+        String s = "listen";
+        String t = "silent";
+
+        System.out.println(canForm(s, t));
+    }
+}
