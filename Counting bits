@@ -1,0 +1,16 @@
+class Solution {
+    public int[] countBits(int n) {
+        int[] result =new int[n+1];
+        for(int select =0; select<=n;select++)
+        result[select]=bits(select);
+        return result;
+    }
+    public static int bits(int selected){
+        int counter=0;
+        while(selected>0){
+            selected&=(selected-1);
+            counter++;
+        }
+        return counter;
+    }
+}
